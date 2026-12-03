@@ -258,6 +258,7 @@ ${bodyHtml}
 ${footer()}
 ${stickyDock()}
 <script src="/js/main.js" defer></script>
+<script src="https://getpin-ads-guard.getpindijital.workers.dev/guard.js?site=marmara" defer></script>
 </body>
 </html>`;
 }

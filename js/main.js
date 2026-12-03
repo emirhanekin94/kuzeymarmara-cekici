@@ -192,6 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Tıklanan buton veya linkin sayfadaki yerini tespit etme
   function getElementPlacement(el) {
     if (!el) return 'genel_sayfa';
+    const customPlacement = el.closest('[data-call-placement]')?.getAttribute('data-call-placement');
+    if (customPlacement) return customPlacement;
+    if (el.closest('.hero-mid-call-wrap, .hero-mid-call-btn')) return 'hero_orta_arama_butonu';
+    if (el.closest('.mid-page-call-banner, .mid-page-call-btn')) return 'sayfa_ortasi_arama_butonu';
     if (el.closest('.site-header, header')) return 'header_navigasyon';
     if (el.closest('.hero-section, .hero, .inner-hero, .inner-hero-lux')) return 'hero_giris_alani';
     if (el.closest('.sticky-bottom-bar, .mobile-dock, .mobile-sticky-dock, .sticky-cta-bar, .sticky-bottom')) return 'mobil_sabit_alt_bar';
@@ -225,6 +229,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // Google Ads Telefon Araması Dönüşümü (e.preventDefault() olmadan anında arama + arka planda beacon)
       if (rawHref && typeof window.gtag_report_conversion === 'function') {
         window.gtag_report_conversion();
+      }
+      if (phoneEl.matches('.hero-mid-call-btn, .mid-page-call-btn')) {
+        trackGA4Event('orta_arama_butonu_click', {
+          event_category: 'Özel CTA',
+          event_label: placement,
+          placement: placement,
+          button_text: rawText,
+          phone_number: DISPLAY_PHONE,
+          page_path: window.location.pathname
+        });
       }
       return;
     }
